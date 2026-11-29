@@ -10,7 +10,7 @@ This repo collects sale and rent listings for apartments and villas across 8–1
 
 | Path | What goes there |
 |---|---|
-| `data/raw/` | Dated listing snapshots, exactly as collected (`<type>_<sale|rent>_<YYYY-MM-DD>.csv`) |
+| `data/raw/` | Dated listing snapshots, exactly as collected (e.g. `apartments_sale_2026-12-10.csv`) |
 | `data/clean/` | Cleaned, deduplicated data produced by `src/clean.py` |
 | `notebooks/` | EDA and modelling notebooks |
 | `src/` | Reusable Python code (cleaning, features, models) |
