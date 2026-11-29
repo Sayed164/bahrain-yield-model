@@ -1,0 +1,77 @@
+block,block_name,sub_area_id,area_id,lat,lon,freehold,zone,confidence,note
+0324,Al Fatih,juffair,juffair,26.21874619,50.61157990,yes,BA/BB,high,Main Juffair apartment district (OSM puts Al-Juffair in 324)
+0340,Juffair,juffair,juffair,26.21407700,50.60468674,yes,BA/BB,high,
+0341,Juffair,juffair,juffair,26.21186066,50.60127640,yes,BB,medium,Western edge of the zone; check listing addresses in p13
+0428,Alseef District,seef,seef,26.23896790,50.54194641,yes,BB/BC,high,Seef Mall side
+0436,Alseef District,seef,seef,26.24088287,50.53059387,yes,BB/BC,medium,
+0257,Amwaj,amwaj,amwaj,26.29048729,50.66573715,yes,project,high,Named project (Amwaj Islands)
+0258,Amwaj,amwaj,amwaj,26.28122139,50.65778732,yes,project,high,Named project (Amwaj Islands)
+0346,Alwajeha Albhariya,bahrain_bay_reef,bahrain_bay_reef,26.23696327,50.57231140,yes,project,high,Bahrain Bay and Reef Island both sit in 346; named projects
+0262,Amwaj (list label),diyar,diyar,26.29245186,50.63708115,yes,project,medium,Block list labels it Amwaj but coordinates fall in Diyar Al Muharraq
+0263,Amwaj (list label),diyar,diyar,26.31497574,50.62633133,yes,project,medium,As above
+0264,Amwaj (list label),diyar,diyar,26.30560112,50.63962173,yes,project,medium,As above
+0265,Amwaj (list label),diyar,diyar,26.32213211,50.64309311,yes,project,medium,As above
+0266,Amwaj (list label),diyar,diyar,26.33008003,50.64464188,yes,project,medium,As above
+0221,Busaiteen,busaiteen,busaiteen,26.26360703,50.60560608,no,none,medium,
+0222,Busaiteen,busaiteen,busaiteen,26.26364899,50.60869217,no,none,medium,
+0223,Busaiteen,busaiteen,busaiteen,26.26583290,50.61218262,no,none,medium,
+0225,Busaiteen,busaiteen,busaiteen,26.26914597,50.60420990,no,none,medium,
+0226,Busaiteen,busaiteen,busaiteen,26.27824211,50.60814667,partial,BC,low,BC parcels just south of Diyar; block match approximate
+0227,Busaiteen,busaiteen,busaiteen,26.26972389,50.60884857,no,none,medium,
+0228,Al Sayh,busaiteen,busaiteen,26.27046013,50.59873962,partial,BC,low,Al Sayh is usually listed under Busaiteen; BC zone on the reclaimed west coast
+0229,Al Sayh,busaiteen,busaiteen,26.28128433,50.58852386,partial,BC/BC*,medium,Reclaimed west coast BC cluster
+0517,Saar,saar,saar,26.20169449,50.48908615,no,none,medium,
+0521,Saar,saar,saar,26.19238853,50.48908234,no,none,medium,
+0523,Saar,saar,saar,26.19327545,50.48410034,no,none,medium,
+0525,Saar,saar,saar,26.19339752,50.49925995,partial,BC,medium,BC strip on the Shaikh Khalifa bin Salman Hwy side near the interchange
+0527,Saar,saar,saar,26.18297958,50.48768616,partial,BC,medium,Main BC parcels on the north side of Shaikh Isa bin Salman Hwy
+0561,Janabiya,janabiya,janabiya,26.19338608,50.45813370,no,none,medium,
+0565,Janabiya,janabiya,janabiya,26.18525696,50.45953751,no,none,medium,
+0569,Janabiya,janabiya,janabiya,26.17764282,50.46155167,no,none,medium,
+0571,Janabiya,janabiya,janabiya,26.18914223,50.47074890,no,none,medium,
+0575,Janabiya,janabiya,janabiya,26.18541908,50.47692108,partial,BC,low,One BC parcel on the highway near the Saar boundary may fall here; could be 527 instead
+0577,Janabiya,janabiya,janabiya,26.17597961,50.47281647,no,none,medium,
+0579,Janabiya,janabiya,janabiya,26.16530228,50.47929382,no,none,medium,
+1009,Hamala,hamala,hamala,26.13893700,50.45589447,no,none,high,Nothing marked on the Northern map
+1010,Hamala,hamala,hamala,26.14600754,50.46466827,no,none,high,
+1012,Hamala,hamala,hamala,26.13862610,50.47568130,no,none,high,
+1014,Hamala,hamala,hamala,26.15332031,50.47584915,no,none,high,
+0948,Lhassay / Riffa Views,riffa_views,riffa,26.09355000,50.56483000,yes,project,medium,Coordinates are the Riffa Views community point (OSM); OSM puts the Royal Golf Club in block 948. Block centroid is further east
+0901,Al Hunaniya,riffa_rest,riffa,26.12427139,50.55800629,no,none,high,Southern map shows no BA/BB/BC zones
+0902,West Riffa,riffa_rest,riffa,26.12604904,50.54315186,no,none,high,
+0903,Al Hunaniya,riffa_rest,riffa,26.11789703,50.56042862,no,none,high,
+0904,West Riffa,riffa_rest,riffa,26.12909317,50.53902435,no,none,high,
+0905,East Riffa,riffa_rest,riffa,26.12199402,50.56908417,no,none,high,
+0906,Al Rawdha,riffa_rest,riffa,26.11509514,50.52630615,no,none,high,
+0907,East Riffa,riffa_rest,riffa,26.11891365,50.57316589,no,none,high,
+0908,West Riffa,riffa_rest,riffa,26.12005615,50.53879547,no,none,high,
+0909,East Riffa,riffa_rest,riffa,26.11304092,50.57042313,no,none,high,
+0910,West Riffa,riffa_rest,riffa,26.12027168,50.54713821,no,none,high,
+0911,East Riffa,riffa_rest,riffa,26.11715317,50.57848358,no,none,high,
+0912,West Riffa,riffa_rest,riffa,26.12945557,50.54544449,no,none,high,
+0913,Bu Kuwarah,riffa_rest,riffa,26.13174438,50.55779648,no,none,high,
+0914,Riffa / Albuhair,riffa_rest,riffa,26.13247490,50.54935455,no,none,high,
+0915,Riffa / Albuhair,riffa_rest,riffa,26.13796425,50.55532074,no,none,high,
+0916,Riffa / Albuhair,riffa_rest,riffa,26.13787270,50.54728699,no,none,high,
+0917,Bu Kuwarah,riffa_rest,riffa,26.12713432,50.56393433,no,none,high,
+0918,New districts,riffa_rest,riffa,26.13770676,50.54101944,no,none,high,
+0919,Bu Kuwarah,riffa_rest,riffa,26.13261414,50.56368256,no,none,high,
+0920,Jari Al Shaikh,riffa_rest,riffa,26.14175034,50.53524780,no,none,high,
+0921,Bu Kuwarah,riffa_rest,riffa,26.13813400,50.56186295,no,none,high,
+0922,Riffa / Albuhair,riffa_rest,riffa,26.15127945,50.53982162,no,none,high,
+0923,Bu Kuwarah,riffa_rest,riffa,26.13460922,50.56742477,no,none,high,
+0924,Jari Al Shaikh,riffa_rest,riffa,26.14563942,50.51345062,no,none,high,
+0925,Bu Kuwarah,riffa_rest,riffa,26.12891769,50.57080460,no,none,high,
+0926,Jari Al Shaikh,riffa_rest,riffa,26.14084435,50.52440643,no,none,high,
+0927,Bu Kuwarah,riffa_rest,riffa,26.12415314,50.57377243,no,none,high,
+0928,Wadi Al Sale,riffa_rest,riffa,26.13243675,50.51415634,no,none,high,
+0929,Al Hajyat,riffa_rest,riffa,26.12329674,50.58145142,no,none,high,
+0930,Al Rawdha,riffa_rest,riffa,26.12165070,50.51564407,no,none,high,
+0931,Al Hajyat,riffa_rest,riffa,26.12830353,50.57748413,no,none,high,
+0932,New districts,riffa_rest,riffa,26.13207054,50.52853012,no,none,high,
+0933,Riffa / Albuhair,riffa_rest,riffa,26.14270401,50.56187057,no,none,high,
+0934,Riffa / Albuhair,riffa_rest,riffa,26.15130806,50.55156708,no,none,high,
+0935,Al Hajyat,riffa_rest,riffa,26.13370514,50.57424927,no,none,high,
+0937,Riffa / Albuhair,riffa_rest,riffa,26.14690590,50.56561661,no,none,high,
+0939,Al Hajyat,riffa_rest,riffa,26.13150787,50.58254242,no,none,high,
+0941,Riffa / Albuhair,riffa_rest,riffa,26.14840317,50.57210922,no,none,high,

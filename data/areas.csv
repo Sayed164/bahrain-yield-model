@@ -1,11 +1,12 @@
 area_id,area_name,pf_slug,governorate,types,freehold_status,freehold_basis,p1_pilot,pf_sale_apt,pf_rent_apt,pf_sale_villa,pf_rent_villa,notes
-juffair,Juffair,al-juffair,Capital,apartments,apartment_zones,Decision 38/2023 item 1: apartment-building zones A/B/C (Juffair is apartment-zoned; named in original 2003 list),1,582,2360,4,87,Deepest apartment market; villas too thin to model
-seef,Seef,seef,Capital,apartments,apartment_zones,Decision 38/2023 item 1 plus Marsa Al Seef project (schedule: Northern 1),0,383,1354,1,4,Apartments only
-amwaj,Amwaj Islands,amwaj-islands,Muharraq,apartments;villas,project,Decision 38/2023 schedule: Muharraq 2,1,403,1466,174,304,Only area with depth in all four segments
-bahrain_bay_reef,Bahrain Bay & Reef Island,bahrain-bay;reef-island,Capital,apartments,project,Decision 38/2023 schedule: Capital 1 (Bahrain Bay) and 3 (Reef Island),0,281,688,11,3,Two projects merged to reach volume; prime waterfront benchmark
-diyar,Diyar Al Muharraq,diyar-al-muharraq,Muharraq,apartments;villas,project,Decision 38/2023 schedule: Muharraq 1,0,492,621,344,154,Newer stock; villas and apartments both deep
-busaiteen,Busaiteen,busaiteen,Muharraq,apartments;villas,apartment_zones,Decision 38/2023 item 1: apartment-zoned blocks only; villas restricted,0,44,367,81,46,Thin apartment sales; likely low-confidence cells
-saar,Saar,saar,Northern,villas,restricted,Mostly villa zoning: not in schedule; apartment-zoned blocks (if any) confirm in p03,1,13,472,185,548,Villa-led; deepest villa rent market
-janabiya,Janabiya,janabiya,Northern,apartments;villas,restricted,Mostly villa zoning: not in schedule; apartment-zoned blocks (if any) confirm in p03,0,54,573,82,317,Villa compounds rented to expats
-hamala,Hamala,hamala,Northern,villas,restricted,Mostly villa zoning: not in schedule; apartment-zoned blocks (if any) confirm in p03,0,0,21,132,246,Villa-only; no apartment sales listed
-riffa,Riffa (incl. Riffa Views),riffa,Southern,apartments;villas,partial_project,Riffa Views project (Decision 8/2006; schedule: Southern 2) plus apartment-zoned blocks; rest restricted,0,57,417,146,80,Large area: split Riffa Views vs rest in p03
+juffair,Juffair,al-juffair,Capital,apartments,apartment_zones,"Decision 27/2025 map: Capital, BA/BB zones cover Juffair",1,582,2360,4,87,Deepest apartment market; villas too thin to model
+seef,Seef,seef,Capital,apartments,apartment_zones,"Decision 27/2025 map: Capital, BB/BC zones in Seef district",0,383,1354,1,4,Apartments only
+amwaj,Amwaj Islands,amwaj-islands,Muharraq,apartments;villas,project,"Decision 27/2025 map: Muharraq, Amwaj Islands project",1,403,1466,174,304,Only area with depth in all four segments
+bahrain_bay_reef,Bahrain Bay & Reef Island,bahrain-bay;reef-island,Capital,apartments,project,"Decision 27/2025 map: Capital, Bahrain Bay and Reef Island projects",0,281,688,11,3,Two projects merged to reach volume; prime waterfront benchmark
+diyar,Diyar Al Muharraq,diyar-al-muharraq,Muharraq,apartments;villas,project,"Decision 27/2025 map: Muharraq, Diyar Al Muharraq project",0,492,621,344,154,Newer stock; villas and apartments both deep
+busaiteen,Busaiteen,busaiteen,Muharraq,apartments;villas,partial_zones,"Decision 27/2025 map: Muharraq, BC zones on the Al Sayh coast and south of Diyar only",0,44,367,81,46,Thin apartment sales; BC zones only in blocks 226/228/229 (Al Sayh); villas restricted
+saar,Saar,saar,Northern,villas,partial_zones,"Decision 27/2025 map: Northern, BC parcels along Shaikh Isa bin Salman Hwy (blocks 525, 527)",1,13,472,185,548,Villa-led; deepest villa rent market; BC parcels (blocks 525/527) are mixed-use buildings only
+janabiya,Janabiya,janabiya,Northern,apartments;villas,partial_zones,"Decision 27/2025 map: Northern, one BC parcel near the Saar boundary may fall in block 575",0,54,573,82,317,Villa compounds rented to expats; possible single BC parcel in block 575 (low confidence)
+hamala,Hamala,hamala,Northern,villas,restricted,"Decision 27/2025 map: Northern, no zones or projects in Hamala",0,0,21,132,246,Villa-only; no apartment sales listed
+riffa_views,Riffa Views,riffa-views,Southern,apartments;villas,project,"Decision 27/2025 map: Southern, Riffa Views project",0,,,,,Split from Riffa in p03; listing counts to be taken at collection (p06-p11); confirm Property Finder slug
+riffa_rest,Rest of Riffa,riffa,Southern,apartments;villas,restricted,"Decision 27/2025 map: Southern, no BA/BB/BC zones in Riffa",0,57,417,146,80,Split from Riffa in p03; p02 counts below are for ALL Riffa incl. Riffa Views; no BA/BB/BC zones on the 2025 map

@@ -1,0 +1,12 @@
+sub_area_id,sub_area_name,area_id,governorate,lat,lon,point_source,freehold,freehold_zone,blocks,n_blocks,blocks_freehold,freehold_basis
+juffair,Juffair,juffair,Capital,26.21463,50.60413,OSM named place,yes,BA/BB mixed-use zones,0324;0340;0341,3,0324;0340;0341,"Decision 27/2025 map: Capital, BA/BB zones cover Juffair"
+seef,Seef,seef,Capital,26.23264,50.53822,OSM named place,yes,BB/BC mixed-use zones,0428;0436,2,0428;0436,"Decision 27/2025 map: Capital, BB/BC zones in Seef district"
+amwaj,Amwaj Islands,amwaj,Muharraq,26.29474,50.66645,OSM named place,yes,named project,0257;0258,2,0257;0258,"Decision 27/2025 map: Muharraq, Amwaj Islands project"
+bahrain_bay_reef,Bahrain Bay & Reef Island,bahrain_bay_reef,Capital,26.24566,50.57383,OSM named place,yes,named projects,0346,1,0346,"Decision 27/2025 map: Capital, Bahrain Bay and Reef Island projects"
+diyar,Diyar Al Muharraq,diyar,Muharraq,26.314,50.63719,OSM named place,yes,named project,0262;0263;0264;0265;0266,5,0262;0263;0264;0265;0266,"Decision 27/2025 map: Muharraq, Diyar Al Muharraq project"
+busaiteen,Busaiteen (incl. Al Sayh),busaiteen,Muharraq,26.27192,50.60284,OSM named place,partial,BC mixed-use zones in some blocks,0221;0222;0223;0225;0226;0227;0228;0229,8,0226;0228;0229,"Decision 27/2025 map: Muharraq, BC zones on the Al Sayh coast and south of Diyar only"
+saar,Saar,saar,Northern,26.18983,50.49417,OSM named place,partial,BC mixed-use zones along the highways,0517;0521;0523;0525;0527,5,0525;0527,"Decision 27/2025 map: Northern, BC parcels along Shaikh Isa bin Salman Hwy (blocks 525, 527)"
+janabiya,Janabiya,janabiya,Northern,26.18173,50.46843,mean of block centroids,partial,possible single BC parcel (low confidence),0561;0565;0569;0571;0575;0577;0579,7,0575,"Decision 27/2025 map: Northern, one BC parcel near the Saar boundary may fall in block 575"
+hamala,Hamala,hamala,Northern,26.14422,50.46802,mean of block centroids,no,none,1009;1010;1012;1014,4,,"Decision 27/2025 map: Northern, no zones or projects in Hamala"
+riffa_views,Riffa Views,riffa,Southern,26.09355,50.56483,OSM named place,yes,named project,0948,1,0948,"Decision 27/2025 map: Southern, Riffa Views project"
+riffa_rest,Rest of Riffa,riffa,Southern,26.13127,50.55368,mean of block centroids,no,none,0901;0902;0903;0904;0905;0906;0907;0908;0909;0910;0911;0912;0913;0914;0915;0916;0917;0918;0919;0920;0921;0922;0923;0924;0925;0926;0927;0928;0929;0930;0931;0932;0933;0934;0935;0937;0939;0941,38,,"Decision 27/2025 map: Southern, no BA/BB/BC zones in Riffa"

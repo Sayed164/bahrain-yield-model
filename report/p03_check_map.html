@@ -1,0 +1,1995 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_f016adde0d1d3f195477d628e1b43a7c {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+</head>
+<body>
+    
+    <div style='position:fixed;bottom:20px;left:20px;z-index:999;background:white;padding:8px 12px;border-radius:8px;font:13px sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.3)'><b>p03 check map</b><br>Pins = sub-area points · dots = blocks<br><span style='color:green'>●</span> freehold yes &nbsp;<span style='color:orange'>●</span> partial &nbsp;<span style='color:gray'>●</span> no</div>
+    
+            <div class="folium-map" id="map_f016adde0d1d3f195477d628e1b43a7c" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_f016adde0d1d3f195477d628e1b43a7c = L.map(
+                "map_f016adde0d1d3f195477d628e1b43a7c",
+                {
+                    center: [26.19, 50.55],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 11,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_5e7e6e281db2b2196645dd87524def80 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_5e7e6e281db2b2196645dd87524def80.addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            var circle_marker_efa5860c729f27ee1e79d724b119fbd4 = L.circleMarker(
+                [26.21874619, 50.6115799],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_efa5860c729f27ee1e79d724b119fbd4.bindTooltip(
+                `<div>
+                     Block 0324 · Al Fatih → juffair · freehold yes (BA/BB, high)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f84dda74e14dc5a894f3cf5890cde6d9 = L.circleMarker(
+                [26.214077, 50.60468674],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_f84dda74e14dc5a894f3cf5890cde6d9.bindTooltip(
+                `<div>
+                     Block 0340 · Juffair → juffair · freehold yes (BA/BB, high)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b9b9bc51244dac44abcff198eee75bd2 = L.circleMarker(
+                [26.21186066, 50.6012764],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_b9b9bc51244dac44abcff198eee75bd2.bindTooltip(
+                `<div>
+                     Block 0341 · Juffair → juffair · freehold yes (BB, medium)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1dfdbb029af10ac9c5366097f3e8aead = L.circleMarker(
+                [26.2389679, 50.54194641],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_1dfdbb029af10ac9c5366097f3e8aead.bindTooltip(
+                `<div>
+                     Block 0428 · Alseef District → seef · freehold yes (BB/BC, high)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_96027e1d8ff7b20cdc7707561670a6f3 = L.circleMarker(
+                [26.24088287, 50.53059387],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_96027e1d8ff7b20cdc7707561670a6f3.bindTooltip(
+                `<div>
+                     Block 0436 · Alseef District → seef · freehold yes (BB/BC, medium)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bff2719cc8e0c4187d6a93e41e168374 = L.circleMarker(
+                [26.29048729, 50.66573715],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_bff2719cc8e0c4187d6a93e41e168374.bindTooltip(
+                `<div>
+                     Block 0257 · Amwaj → amwaj · freehold yes (project, high)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1cc4e8df593fe1327a80156edc94ca4d = L.circleMarker(
+                [26.28122139, 50.65778732],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_1cc4e8df593fe1327a80156edc94ca4d.bindTooltip(
+                `<div>
+                     Block 0258 · Amwaj → amwaj · freehold yes (project, high)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_67f0768011f760b48938e28879c91d1a = L.circleMarker(
+                [26.23696327, 50.5723114],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_67f0768011f760b48938e28879c91d1a.bindTooltip(
+                `<div>
+                     Block 0346 · Alwajeha Albhariya → bahrain_bay_reef · freehold yes (project, high)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3cc907c684d5e4e8aac5f21d2de97fdb = L.circleMarker(
+                [26.29245186, 50.63708115],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_3cc907c684d5e4e8aac5f21d2de97fdb.bindTooltip(
+                `<div>
+                     Block 0262 · Amwaj (list label) → diyar · freehold yes (project, medium)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ae025559571a857b9f5eefa386e50194 = L.circleMarker(
+                [26.31497574, 50.62633133],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_ae025559571a857b9f5eefa386e50194.bindTooltip(
+                `<div>
+                     Block 0263 · Amwaj (list label) → diyar · freehold yes (project, medium)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c36cc9522fc5bcdba29ef685346b052b = L.circleMarker(
+                [26.30560112, 50.63962173],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_c36cc9522fc5bcdba29ef685346b052b.bindTooltip(
+                `<div>
+                     Block 0264 · Amwaj (list label) → diyar · freehold yes (project, medium)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c857fcc2b7d39cfe222af9efe9a5ea0f = L.circleMarker(
+                [26.32213211, 50.64309311],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_c857fcc2b7d39cfe222af9efe9a5ea0f.bindTooltip(
+                `<div>
+                     Block 0265 · Amwaj (list label) → diyar · freehold yes (project, medium)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fbf263d9be3f7a57d4299f03c49bc4c0 = L.circleMarker(
+                [26.33008003, 50.64464188],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_fbf263d9be3f7a57d4299f03c49bc4c0.bindTooltip(
+                `<div>
+                     Block 0266 · Amwaj (list label) → diyar · freehold yes (project, medium)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0a8fb8ee23e3672296b0d4cb811d5ed9 = L.circleMarker(
+                [26.26360703, 50.60560608],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_0a8fb8ee23e3672296b0d4cb811d5ed9.bindTooltip(
+                `<div>
+                     Block 0221 · Busaiteen → busaiteen · freehold no (none, medium)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_646361cca4300c2d23b8ac6bffde0d99 = L.circleMarker(
+                [26.26364899, 50.60869217],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_646361cca4300c2d23b8ac6bffde0d99.bindTooltip(
+                `<div>
+                     Block 0222 · Busaiteen → busaiteen · freehold no (none, medium)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ed307a1a58f55ec7c9520d2077963e9d = L.circleMarker(
+                [26.2658329, 50.61218262],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_ed307a1a58f55ec7c9520d2077963e9d.bindTooltip(
+                `<div>
+                     Block 0223 · Busaiteen → busaiteen · freehold no (none, medium)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3fff014faf97d35b2bbed228a6b8148d = L.circleMarker(
+                [26.26914597, 50.6042099],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_3fff014faf97d35b2bbed228a6b8148d.bindTooltip(
+                `<div>
+                     Block 0225 · Busaiteen → busaiteen · freehold no (none, medium)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fb8ee5773689e4c171dccadbef7633a7 = L.circleMarker(
+                [26.27824211, 50.60814667],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_fb8ee5773689e4c171dccadbef7633a7.bindTooltip(
+                `<div>
+                     Block 0226 · Busaiteen → busaiteen · freehold partial (BC, low)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_71ce4b0424410d3dd76795fde1bc2fa6 = L.circleMarker(
+                [26.26972389, 50.60884857],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_71ce4b0424410d3dd76795fde1bc2fa6.bindTooltip(
+                `<div>
+                     Block 0227 · Busaiteen → busaiteen · freehold no (none, medium)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f6be5c37c23b9e74f826eeb92964a1d9 = L.circleMarker(
+                [26.27046013, 50.59873962],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_f6be5c37c23b9e74f826eeb92964a1d9.bindTooltip(
+                `<div>
+                     Block 0228 · Al Sayh → busaiteen · freehold partial (BC, low)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f0a82d71751ce672a6169ab726a2446e = L.circleMarker(
+                [26.28128433, 50.58852386],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_f0a82d71751ce672a6169ab726a2446e.bindTooltip(
+                `<div>
+                     Block 0229 · Al Sayh → busaiteen · freehold partial (BC/BC*, medium)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_71f91d16e538716eccddbb1a049fe141 = L.circleMarker(
+                [26.20169449, 50.48908615],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_71f91d16e538716eccddbb1a049fe141.bindTooltip(
+                `<div>
+                     Block 0517 · Saar → saar · freehold no (none, medium)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6edfb9be4ef7b077ab2190a6e524b9fb = L.circleMarker(
+                [26.19238853, 50.48908234],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_6edfb9be4ef7b077ab2190a6e524b9fb.bindTooltip(
+                `<div>
+                     Block 0521 · Saar → saar · freehold no (none, medium)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fbcd43a5784fa271bec762247763d0f5 = L.circleMarker(
+                [26.19327545, 50.48410034],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_fbcd43a5784fa271bec762247763d0f5.bindTooltip(
+                `<div>
+                     Block 0523 · Saar → saar · freehold no (none, medium)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2d73f9c86f17fe16564dabc978c89dd2 = L.circleMarker(
+                [26.19339752, 50.49925995],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_2d73f9c86f17fe16564dabc978c89dd2.bindTooltip(
+                `<div>
+                     Block 0525 · Saar → saar · freehold partial (BC, medium)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_748f5b3b59e7a6ef740131b2606eda67 = L.circleMarker(
+                [26.18297958, 50.48768616],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_748f5b3b59e7a6ef740131b2606eda67.bindTooltip(
+                `<div>
+                     Block 0527 · Saar → saar · freehold partial (BC, medium)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c65b51b4ae6c6f5e5c9854d3936c4691 = L.circleMarker(
+                [26.19338608, 50.4581337],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_c65b51b4ae6c6f5e5c9854d3936c4691.bindTooltip(
+                `<div>
+                     Block 0561 · Janabiya → janabiya · freehold no (none, medium)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d70509c677a8f64f74ef7a1733715b78 = L.circleMarker(
+                [26.18525696, 50.45953751],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_d70509c677a8f64f74ef7a1733715b78.bindTooltip(
+                `<div>
+                     Block 0565 · Janabiya → janabiya · freehold no (none, medium)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_18a51db363dd3559eef753c9578ceb47 = L.circleMarker(
+                [26.17764282, 50.46155167],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_18a51db363dd3559eef753c9578ceb47.bindTooltip(
+                `<div>
+                     Block 0569 · Janabiya → janabiya · freehold no (none, medium)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1bc73e8e3427d37c166a867df6f4d712 = L.circleMarker(
+                [26.18914223, 50.4707489],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_1bc73e8e3427d37c166a867df6f4d712.bindTooltip(
+                `<div>
+                     Block 0571 · Janabiya → janabiya · freehold no (none, medium)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_618db19a1767df57958937fed9f91e1e = L.circleMarker(
+                [26.18541908, 50.47692108],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_618db19a1767df57958937fed9f91e1e.bindTooltip(
+                `<div>
+                     Block 0575 · Janabiya → janabiya · freehold partial (BC, low)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d361eb760d06991c5b35c0f1d8b0aa8f = L.circleMarker(
+                [26.17597961, 50.47281647],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_d361eb760d06991c5b35c0f1d8b0aa8f.bindTooltip(
+                `<div>
+                     Block 0577 · Janabiya → janabiya · freehold no (none, medium)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8d1ad4e7ba213cd2000ce8128b2bcf28 = L.circleMarker(
+                [26.16530228, 50.47929382],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_8d1ad4e7ba213cd2000ce8128b2bcf28.bindTooltip(
+                `<div>
+                     Block 0579 · Janabiya → janabiya · freehold no (none, medium)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9820b3318f6885722e4035adc8c493cd = L.circleMarker(
+                [26.138937, 50.45589447],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_9820b3318f6885722e4035adc8c493cd.bindTooltip(
+                `<div>
+                     Block 1009 · Hamala → hamala · freehold no (none, high)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_496fd7dd953a150b41684c82ca39aa3c = L.circleMarker(
+                [26.14600754, 50.46466827],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_496fd7dd953a150b41684c82ca39aa3c.bindTooltip(
+                `<div>
+                     Block 1010 · Hamala → hamala · freehold no (none, high)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d53fda74968945e3e513e60bf41baefe = L.circleMarker(
+                [26.1386261, 50.4756813],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_d53fda74968945e3e513e60bf41baefe.bindTooltip(
+                `<div>
+                     Block 1012 · Hamala → hamala · freehold no (none, high)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_21fe14e84283efa8b629294b796cc13a = L.circleMarker(
+                [26.15332031, 50.47584915],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_21fe14e84283efa8b629294b796cc13a.bindTooltip(
+                `<div>
+                     Block 1014 · Hamala → hamala · freehold no (none, high)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1ec0eb475dc46e814cd080c966ee929a = L.circleMarker(
+                [26.09355, 50.56483],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_1ec0eb475dc46e814cd080c966ee929a.bindTooltip(
+                `<div>
+                     Block 0948 · Lhassay / Riffa Views → riffa_views · freehold yes (project, medium)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bbdd0b6af1b6653786acc8d4562240a0 = L.circleMarker(
+                [26.12427139, 50.55800629],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_bbdd0b6af1b6653786acc8d4562240a0.bindTooltip(
+                `<div>
+                     Block 0901 · Al Hunaniya → riffa_rest · freehold no (none, high)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bb06674f434006eb55cd98900347c7f4 = L.circleMarker(
+                [26.12604904, 50.54315186],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_bb06674f434006eb55cd98900347c7f4.bindTooltip(
+                `<div>
+                     Block 0902 · West Riffa → riffa_rest · freehold no (none, high)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_089e54240dd47e2854f2d2f41207cbb3 = L.circleMarker(
+                [26.11789703, 50.56042862],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_089e54240dd47e2854f2d2f41207cbb3.bindTooltip(
+                `<div>
+                     Block 0903 · Al Hunaniya → riffa_rest · freehold no (none, high)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3d96494be166fcc2578ffc1a9d0007bd = L.circleMarker(
+                [26.12909317, 50.53902435],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_3d96494be166fcc2578ffc1a9d0007bd.bindTooltip(
+                `<div>
+                     Block 0904 · West Riffa → riffa_rest · freehold no (none, high)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_be2fe01820a3960a8b0bacaf99962130 = L.circleMarker(
+                [26.12199402, 50.56908417],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_be2fe01820a3960a8b0bacaf99962130.bindTooltip(
+                `<div>
+                     Block 0905 · East Riffa → riffa_rest · freehold no (none, high)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b02e55c0c45a085c46adeb9b71825d04 = L.circleMarker(
+                [26.11509514, 50.52630615],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_b02e55c0c45a085c46adeb9b71825d04.bindTooltip(
+                `<div>
+                     Block 0906 · Al Rawdha → riffa_rest · freehold no (none, high)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2700ea5457d3e4c854bdc52708f3e4dd = L.circleMarker(
+                [26.11891365, 50.57316589],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_2700ea5457d3e4c854bdc52708f3e4dd.bindTooltip(
+                `<div>
+                     Block 0907 · East Riffa → riffa_rest · freehold no (none, high)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a492e6b66c514e32f053eca1ee4a3373 = L.circleMarker(
+                [26.12005615, 50.53879547],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_a492e6b66c514e32f053eca1ee4a3373.bindTooltip(
+                `<div>
+                     Block 0908 · West Riffa → riffa_rest · freehold no (none, high)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_13678efd678650c6a35aac275808bf41 = L.circleMarker(
+                [26.11304092, 50.57042313],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_13678efd678650c6a35aac275808bf41.bindTooltip(
+                `<div>
+                     Block 0909 · East Riffa → riffa_rest · freehold no (none, high)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_755380159c3004acb6c57310db18ae69 = L.circleMarker(
+                [26.12027168, 50.54713821],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_755380159c3004acb6c57310db18ae69.bindTooltip(
+                `<div>
+                     Block 0910 · West Riffa → riffa_rest · freehold no (none, high)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_497847515826bfd210cecfd73a50a3e5 = L.circleMarker(
+                [26.11715317, 50.57848358],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_497847515826bfd210cecfd73a50a3e5.bindTooltip(
+                `<div>
+                     Block 0911 · East Riffa → riffa_rest · freehold no (none, high)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_644d93bc502ac82c4b54bf8dbe547c36 = L.circleMarker(
+                [26.12945557, 50.54544449],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_644d93bc502ac82c4b54bf8dbe547c36.bindTooltip(
+                `<div>
+                     Block 0912 · West Riffa → riffa_rest · freehold no (none, high)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a43b90f060a19bd1436b1eac8b16c934 = L.circleMarker(
+                [26.13174438, 50.55779648],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_a43b90f060a19bd1436b1eac8b16c934.bindTooltip(
+                `<div>
+                     Block 0913 · Bu Kuwarah → riffa_rest · freehold no (none, high)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cfa01734193ebca9649885aae16aae03 = L.circleMarker(
+                [26.1324749, 50.54935455],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_cfa01734193ebca9649885aae16aae03.bindTooltip(
+                `<div>
+                     Block 0914 · Riffa / Albuhair → riffa_rest · freehold no (none, high)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6509c494f1efd2f5800ad052f612eac9 = L.circleMarker(
+                [26.13796425, 50.55532074],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_6509c494f1efd2f5800ad052f612eac9.bindTooltip(
+                `<div>
+                     Block 0915 · Riffa / Albuhair → riffa_rest · freehold no (none, high)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8d7d0301d13f0ce96671e6975d1e8cff = L.circleMarker(
+                [26.1378727, 50.54728699],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_8d7d0301d13f0ce96671e6975d1e8cff.bindTooltip(
+                `<div>
+                     Block 0916 · Riffa / Albuhair → riffa_rest · freehold no (none, high)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_47814d69834cbd909f614eb2670bc2f8 = L.circleMarker(
+                [26.12713432, 50.56393433],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_47814d69834cbd909f614eb2670bc2f8.bindTooltip(
+                `<div>
+                     Block 0917 · Bu Kuwarah → riffa_rest · freehold no (none, high)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0f44cffd36bfa09c1a7f8671be716f97 = L.circleMarker(
+                [26.13770676, 50.54101944],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_0f44cffd36bfa09c1a7f8671be716f97.bindTooltip(
+                `<div>
+                     Block 0918 · New districts → riffa_rest · freehold no (none, high)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_51dff201c64caf448b829b2afa1d5d56 = L.circleMarker(
+                [26.13261414, 50.56368256],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_51dff201c64caf448b829b2afa1d5d56.bindTooltip(
+                `<div>
+                     Block 0919 · Bu Kuwarah → riffa_rest · freehold no (none, high)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_990afb4b28446078627d1942bb5aa85f = L.circleMarker(
+                [26.14175034, 50.5352478],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_990afb4b28446078627d1942bb5aa85f.bindTooltip(
+                `<div>
+                     Block 0920 · Jari Al Shaikh → riffa_rest · freehold no (none, high)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ea36534b9eaba2e752794fb427008a5c = L.circleMarker(
+                [26.138134, 50.56186295],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_ea36534b9eaba2e752794fb427008a5c.bindTooltip(
+                `<div>
+                     Block 0921 · Bu Kuwarah → riffa_rest · freehold no (none, high)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_60ee0a8218b863a5c4c095e5a0e91789 = L.circleMarker(
+                [26.15127945, 50.53982162],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_60ee0a8218b863a5c4c095e5a0e91789.bindTooltip(
+                `<div>
+                     Block 0922 · Riffa / Albuhair → riffa_rest · freehold no (none, high)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_104c7f6b56fefa5f14ed48bbcb68792a = L.circleMarker(
+                [26.13460922, 50.56742477],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_104c7f6b56fefa5f14ed48bbcb68792a.bindTooltip(
+                `<div>
+                     Block 0923 · Bu Kuwarah → riffa_rest · freehold no (none, high)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7b0dc7e91a081381b39ea01c737fa69d = L.circleMarker(
+                [26.14563942, 50.51345062],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_7b0dc7e91a081381b39ea01c737fa69d.bindTooltip(
+                `<div>
+                     Block 0924 · Jari Al Shaikh → riffa_rest · freehold no (none, high)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d7bbf24565b20f0cbdf92fc26692a91f = L.circleMarker(
+                [26.12891769, 50.5708046],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_d7bbf24565b20f0cbdf92fc26692a91f.bindTooltip(
+                `<div>
+                     Block 0925 · Bu Kuwarah → riffa_rest · freehold no (none, high)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1c5e8ce1a1f20a9dc4e82e3638a3b768 = L.circleMarker(
+                [26.14084435, 50.52440643],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_1c5e8ce1a1f20a9dc4e82e3638a3b768.bindTooltip(
+                `<div>
+                     Block 0926 · Jari Al Shaikh → riffa_rest · freehold no (none, high)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4105ee44e378fb44a902a5199e5625c2 = L.circleMarker(
+                [26.12415314, 50.57377243],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_4105ee44e378fb44a902a5199e5625c2.bindTooltip(
+                `<div>
+                     Block 0927 · Bu Kuwarah → riffa_rest · freehold no (none, high)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f47d78ea04320867af78280591b9940b = L.circleMarker(
+                [26.13243675, 50.51415634],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_f47d78ea04320867af78280591b9940b.bindTooltip(
+                `<div>
+                     Block 0928 · Wadi Al Sale → riffa_rest · freehold no (none, high)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ff40a9357d0aa2552ab7ca1af82bfb0c = L.circleMarker(
+                [26.12329674, 50.58145142],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_ff40a9357d0aa2552ab7ca1af82bfb0c.bindTooltip(
+                `<div>
+                     Block 0929 · Al Hajyat → riffa_rest · freehold no (none, high)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fc70be1576076fbd26e0ce325f2f79fe = L.circleMarker(
+                [26.1216507, 50.51564407],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_fc70be1576076fbd26e0ce325f2f79fe.bindTooltip(
+                `<div>
+                     Block 0930 · Al Rawdha → riffa_rest · freehold no (none, high)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_20993471d7030cc071f6d0eefb7c8a0b = L.circleMarker(
+                [26.12830353, 50.57748413],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_20993471d7030cc071f6d0eefb7c8a0b.bindTooltip(
+                `<div>
+                     Block 0931 · Al Hajyat → riffa_rest · freehold no (none, high)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_580e3a5880382838201405b5bb485561 = L.circleMarker(
+                [26.13207054, 50.52853012],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_580e3a5880382838201405b5bb485561.bindTooltip(
+                `<div>
+                     Block 0932 · New districts → riffa_rest · freehold no (none, high)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8a90d7515de09e9ee913e1c4cef1df62 = L.circleMarker(
+                [26.14270401, 50.56187057],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_8a90d7515de09e9ee913e1c4cef1df62.bindTooltip(
+                `<div>
+                     Block 0933 · Riffa / Albuhair → riffa_rest · freehold no (none, high)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_80d60186434af2799b9a9bb5e50a4270 = L.circleMarker(
+                [26.15130806, 50.55156708],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_80d60186434af2799b9a9bb5e50a4270.bindTooltip(
+                `<div>
+                     Block 0934 · Riffa / Albuhair → riffa_rest · freehold no (none, high)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3be7464bc43cd5d0979026e1b7530498 = L.circleMarker(
+                [26.13370514, 50.57424927],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_3be7464bc43cd5d0979026e1b7530498.bindTooltip(
+                `<div>
+                     Block 0935 · Al Hajyat → riffa_rest · freehold no (none, high)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_25a20ffea12f3d9e570a8a5827427c37 = L.circleMarker(
+                [26.1469059, 50.56561661],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_25a20ffea12f3d9e570a8a5827427c37.bindTooltip(
+                `<div>
+                     Block 0937 · Riffa / Albuhair → riffa_rest · freehold no (none, high)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9fb2e65ed2afd7c4198dfa69d4f091c8 = L.circleMarker(
+                [26.13150787, 50.58254242],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_9fb2e65ed2afd7c4198dfa69d4f091c8.bindTooltip(
+                `<div>
+                     Block 0939 · Al Hajyat → riffa_rest · freehold no (none, high)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_eca8b2283eb7c68d51099c1f8169ea6e = L.circleMarker(
+                [26.14840317, 50.57210922],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            circle_marker_eca8b2283eb7c68d51099c1f8169ea6e.bindTooltip(
+                `<div>
+                     Block 0941 · Riffa / Albuhair → riffa_rest · freehold no (none, high)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_19e3501264ee07f68d307177ce409765 = L.marker(
+                [26.21463, 50.60413],
+                {
+}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            var icon_ec307d8618a24475abb36528c6047919 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_19e3501264ee07f68d307177ce409765.bindTooltip(
+                `<div>
+                     Juffair: freehold yes · BA/BB mixed-use zones
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_19e3501264ee07f68d307177ce409765.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_19e3501264ee07f68d307177ce409765.setIcon(icon_ec307d8618a24475abb36528c6047919);
+            
+    
+            var marker_e68f9774b739446907aff9ed60f43476 = L.marker(
+                [26.23264, 50.53822],
+                {
+}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            var icon_cc69c06b4feebf5d269f56cd1f0f4a05 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_e68f9774b739446907aff9ed60f43476.bindTooltip(
+                `<div>
+                     Seef: freehold yes · BB/BC mixed-use zones
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_e68f9774b739446907aff9ed60f43476.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_e68f9774b739446907aff9ed60f43476.setIcon(icon_cc69c06b4feebf5d269f56cd1f0f4a05);
+            
+    
+            var marker_a7c70d204aff7baea90bfef83dda4acf = L.marker(
+                [26.29474, 50.66645],
+                {
+}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            var icon_778fe96df522d9be1d1ca45216d20dde = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_a7c70d204aff7baea90bfef83dda4acf.bindTooltip(
+                `<div>
+                     Amwaj Islands: freehold yes · named project
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_a7c70d204aff7baea90bfef83dda4acf.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_a7c70d204aff7baea90bfef83dda4acf.setIcon(icon_778fe96df522d9be1d1ca45216d20dde);
+            
+    
+            var marker_fdb714d9f1bbe173221397c2c21b1261 = L.marker(
+                [26.24566, 50.57383],
+                {
+}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            var icon_7c986d1a5f1d02c8e2e1bb5750b864a8 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_fdb714d9f1bbe173221397c2c21b1261.bindTooltip(
+                `<div>
+                     Bahrain Bay & Reef Island: freehold yes · named projects
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_fdb714d9f1bbe173221397c2c21b1261.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_fdb714d9f1bbe173221397c2c21b1261.setIcon(icon_7c986d1a5f1d02c8e2e1bb5750b864a8);
+            
+    
+            var marker_1822cee3defd97879671f0e4dcc0c536 = L.marker(
+                [26.314, 50.63719],
+                {
+}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            var icon_68e53d1f7d548d01574caf766acfed27 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_1822cee3defd97879671f0e4dcc0c536.bindTooltip(
+                `<div>
+                     Diyar Al Muharraq: freehold yes · named project
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_1822cee3defd97879671f0e4dcc0c536.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_1822cee3defd97879671f0e4dcc0c536.setIcon(icon_68e53d1f7d548d01574caf766acfed27);
+            
+    
+            var marker_43a729511c920a9b937e569fb3ee63ab = L.marker(
+                [26.27192, 50.60284],
+                {
+}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            var icon_cac1babf2e6b041913d7425977b1afe5 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_43a729511c920a9b937e569fb3ee63ab.bindTooltip(
+                `<div>
+                     Busaiteen (incl. Al Sayh): freehold partial · BC mixed-use zones in some blocks
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_43a729511c920a9b937e569fb3ee63ab.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_43a729511c920a9b937e569fb3ee63ab.setIcon(icon_cac1babf2e6b041913d7425977b1afe5);
+            
+    
+            var marker_6429ed199ab12c244254073de3c2afff = L.marker(
+                [26.18983, 50.49417],
+                {
+}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            var icon_b31ec8ff3eebe530200e648e8df0765c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_6429ed199ab12c244254073de3c2afff.bindTooltip(
+                `<div>
+                     Saar: freehold partial · BC mixed-use zones along the highways
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_6429ed199ab12c244254073de3c2afff.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_6429ed199ab12c244254073de3c2afff.setIcon(icon_b31ec8ff3eebe530200e648e8df0765c);
+            
+    
+            var marker_2446d860d8fd383caced553a5571d7a0 = L.marker(
+                [26.18173, 50.46843],
+                {
+}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            var icon_e85c379cd7d50101f07f8cf8ac3e4c77 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_2446d860d8fd383caced553a5571d7a0.bindTooltip(
+                `<div>
+                     Janabiya: freehold partial · possible single BC parcel (low confidence)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_2446d860d8fd383caced553a5571d7a0.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_2446d860d8fd383caced553a5571d7a0.setIcon(icon_e85c379cd7d50101f07f8cf8ac3e4c77);
+            
+    
+            var marker_f6f4bd72a32f33869e7d01c801f4e221 = L.marker(
+                [26.14422, 50.46802],
+                {
+}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            var icon_74c6f51678787971f55a2a7871e14d84 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_f6f4bd72a32f33869e7d01c801f4e221.bindTooltip(
+                `<div>
+                     Hamala: freehold no · none
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_f6f4bd72a32f33869e7d01c801f4e221.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_f6f4bd72a32f33869e7d01c801f4e221.setIcon(icon_74c6f51678787971f55a2a7871e14d84);
+            
+    
+            var marker_b7b2fcf93dc5f74b3b4d4b63c37fd5ef = L.marker(
+                [26.09355, 50.56483],
+                {
+}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            var icon_c11489b33776a7fd718341517ae67894 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_b7b2fcf93dc5f74b3b4d4b63c37fd5ef.bindTooltip(
+                `<div>
+                     Riffa Views: freehold yes · named project
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_b7b2fcf93dc5f74b3b4d4b63c37fd5ef.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_b7b2fcf93dc5f74b3b4d4b63c37fd5ef.setIcon(icon_c11489b33776a7fd718341517ae67894);
+            
+    
+            var marker_9daac73ba0b334718b9305b0b7d15213 = L.marker(
+                [26.13127, 50.55368],
+                {
+}
+            ).addTo(map_f016adde0d1d3f195477d628e1b43a7c);
+        
+    
+            var icon_aceca1693f67ba7a487b3ec527874d66 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_9daac73ba0b334718b9305b0b7d15213.bindTooltip(
+                `<div>
+                     Rest of Riffa: freehold no · none
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_9daac73ba0b334718b9305b0b7d15213.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_9daac73ba0b334718b9305b0b7d15213.setIcon(icon_aceca1693f67ba7a487b3ec527874d66);
+            
+</script>
+</html>
