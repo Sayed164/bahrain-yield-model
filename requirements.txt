@@ -1,0 +1,11 @@
+pandas
+numpy
+statsmodels
+scikit-learn
+lightgbm
+shap
+plotly
+folium
+streamlit
+streamlit-folium
+jupyter
