@@ -1,0 +1,11 @@
+area_id,area_name,pf_slug,governorate,types,freehold_status,freehold_basis,p1_pilot,pf_sale_apt,pf_rent_apt,pf_sale_villa,pf_rent_villa,notes
+juffair,Juffair,al-juffair,Capital,apartments,apartment_zones,Decision 38/2023 item 1: apartment-building zones A/B/C (Juffair is apartment-zoned; named in original 2003 list),1,582,2360,4,87,Deepest apartment market; villas too thin to model
+seef,Seef,seef,Capital,apartments,apartment_zones,Decision 38/2023 item 1 plus Marsa Al Seef project (schedule: Northern 1),0,383,1354,1,4,Apartments only
+amwaj,Amwaj Islands,amwaj-islands,Muharraq,apartments;villas,project,Decision 38/2023 schedule: Muharraq 2,1,403,1466,174,304,Only area with depth in all four segments
+bahrain_bay_reef,Bahrain Bay & Reef Island,bahrain-bay;reef-island,Capital,apartments,project,Decision 38/2023 schedule: Capital 1 (Bahrain Bay) and 3 (Reef Island),0,281,688,11,3,Two projects merged to reach volume; prime waterfront benchmark
+diyar,Diyar Al Muharraq,diyar-al-muharraq,Muharraq,apartments;villas,project,Decision 38/2023 schedule: Muharraq 1,0,492,621,344,154,Newer stock; villas and apartments both deep
+busaiteen,Busaiteen,busaiteen,Muharraq,apartments;villas,apartment_zones,Decision 38/2023 item 1: apartment-zoned blocks only; villas restricted,0,44,367,81,46,Thin apartment sales; likely low-confidence cells
+saar,Saar,saar,Northern,villas,restricted,Mostly villa zoning: not in schedule; apartment-zoned blocks (if any) confirm in p03,1,13,472,185,548,Villa-led; deepest villa rent market
+janabiya,Janabiya,janabiya,Northern,apartments;villas,restricted,Mostly villa zoning: not in schedule; apartment-zoned blocks (if any) confirm in p03,0,54,573,82,317,Villa compounds rented to expats
+hamala,Hamala,hamala,Northern,villas,restricted,Mostly villa zoning: not in schedule; apartment-zoned blocks (if any) confirm in p03,0,0,21,132,246,Villa-only; no apartment sales listed
+riffa,Riffa (incl. Riffa Views),riffa,Southern,apartments;villas,partial_project,Riffa Views project (Decision 8/2006; schedule: Southern 2) plus apartment-zoned blocks; rest restricted,0,57,417,146,80,Large area: split Riffa Views vs rest in p03
