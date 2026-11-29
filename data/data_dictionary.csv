@@ -1,0 +1,34 @@
+field,stage,applies_to,type,required,allowed_values,unit,joins_to,origin,description
+listing_id,collected,both,string,yes,site's own listing or reference number,,,p04 new,Unique within a source; first key for deduplication in p13
+source,collected,both,enum,yes,property_finder,,,p04 new,Listing site; add new values here before collecting from another site
+url,collected,both,string,yes,full listing URL,,,p04 new,Link back to the listing for spot checks
+collected_date,collected,both,date,yes,YYYY-MM-DD,,,p04 new,Date the listing was collected; matches the date in the data/raw file name
+listing_date,collected,both,date,no,YYYY-MM-DD,,,Project 1 + 2,Date the listing was posted or last updated; Project 1 uses it for the 12-month comparables window
+purpose,collected,both,enum,yes,sale;rent,,,Project 1 + 2,Sale listing or rent listing
+property_type,collected,both,enum,yes,apartment;villa,,,Project 1 + 2,Land and commercial are out of scope for both projects
+location_raw,collected,both,string,yes,location text exactly as shown on the site,,,p04 new,Kept so the sub_area_id and block mapping can be checked in p13
+sub_area_id,collected,both,enum,yes,juffair;seef;amwaj;bahrain_bay_reef;diyar;busaiteen;saar;janabiya;hamala;riffa_views;riffa_rest,,area_lookup.sub_area_id; areas.csv area_id,Project 1 + 2,Area key for every join and every group-by; riffa_views and riffa_rest stay separate (never join or group on area_id)
+block,collected,both,string,no,4-digit zero-padded block number e.g. 0324; blank if not shown,,block_lookup.block,Project 1,Bahrain block (= postcode); store as text so the leading zero survives
+building_name,collected,both,string,no,tower or compound name as shown,,,p04 new,Used for multi-agent dedupe (p13) and grouped cross-validation (p19)
+price_bhd,collected,sale,number,yes (sale),> 0,BHD,,Project 1 + 2,Asking price (not a transaction price); blank on rent rows
+monthly_rent_bhd,collected,rent,number,yes (rent),> 0,BHD per month,,p04 new (rent),Asking rent per month; if the site shows a yearly rent divide by 12 and set rent_period_listed = yearly; blank on sale rows
+rent_period_listed,collected,rent,enum,yes (rent),monthly;yearly,,,p04 new (rent),Period the rent was shown in before conversion to monthly
+ewa_included,collected,rent,enum,yes (rent),yes;no;capped;unknown,,,p04 new (rent),Whether Electricity & Water Authority bills are in the rent; capped = included up to a monthly limit; unknown = not stated (p14 parses descriptions)
+ewa_cap_bhd,collected,rent,number,no,> 0; only when ewa_included = capped,BHD per month,,p04 new (rent),Monthly EWA limit included in the rent
+furnishing,collected,both,enum,yes,furnished;semi_furnished;unfurnished;unknown,,,Project 1 + 2 (values fixed in p04),Furnishing status as shown on the site; drives rent comparisons and Project 1's furnishing adjustment
+size_sqm,collected,both,number,yes,> 0,m²,,Project 1 + 2,Built-up area; convert sq ft with × 0.092903
+bedrooms,collected,both,integer,yes,0 or more; 0 = studio,,,Project 1 + 2,Number of bedrooms
+bathrooms,collected,both,integer,no,0 or more,,,Project 2,Number of bathrooms
+year_built,collected,both,integer,no,YYYY,,,Project 1 + 2 (age),Completion year if shown; age is derived from it
+floor,collected,both,integer,no,0 = ground; apartments only,,,Project 1,Floor level; Project 1 floor adjustment
+parking_spaces,collected,both,integer,no,0 or more,,,Project 1,Parking spaces included
+amenities_raw,collected,both,string,no,semicolon-separated list as shown,,,Project 1 + 2,Parsed into feature flags in p14 (sea view; pool; gym; maid's room; parking)
+agent_name,collected,both,string,no,agency or agent name,,,p04 new,Helps spot the same unit posted by several agents in p13
+description,collected,both,string,no,free text,,,p04 new,Source for EWA and furnishing when not in a structured field; stays out of the public repo until the p05 terms check
+area_id,derived,both,string,,from area_lookup via sub_area_id,,area_lookup.area_id,p03,Parent area; both Riffa sub-areas share area_id = riffa so use it for labels only
+lat,derived,both,number,,block_lookup centroid if block is known else area_lookup point,degrees,block_lookup / area_lookup,p03,Map position
+lon,derived,both,number,,block_lookup centroid if block is known else area_lookup point,degrees,block_lookup / area_lookup,p03,Map position
+freehold,derived,both,enum,,yes;partial;no,,block_lookup.freehold / area_lookup.freehold,p03,Block flag if block is known else the sub-area flag; partial zones are mixed-use apartment buildings only
+price_per_sqm_bhd,derived,sale,number,,price_bhd / size_sqm,BHD per m²,,Project 1 + 2,Main price measure (p13)
+rent_per_sqm_bhd,derived,rent,number,,monthly_rent_bhd / size_sqm,BHD per m² per month,,p04 new (rent),Rent measure for EDA (p15)
+age_years,derived,both,integer,,collected year - year_built,years,,Project 1,Age at collection
