@@ -16,3 +16,9 @@ venv/
 Thumbs.db
 .vscode/
 .idea/
+
+# Listing data stays private (see data/TERMS_DECISION.md)
+data/raw/*
+!data/raw/README.md
+data/clean/*
+!data/clean/README.md
